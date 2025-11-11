@@ -12,6 +12,7 @@ import adminRoutes from "./routes/admin.js";
 import chatRoutes from "./routes/chat.js";
 import { requireAuth } from "./middleware/auth.js";
 import feedbackRoutes from "./routes/feedback.js";
+import bookRoutes from "./routes/books.js";
 
 dotenv.config();
 
@@ -56,6 +57,7 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/chat", chatRoutes);
 app.use(requireAuth); // keep this before feedback
 app.use("/api/feedback", feedbackRoutes); // <-- Add this!
+app.use("/api/books", bookRoutes);
 
 // ── Start server ──────────────────────────────────────────────────────────────
 const PORT = process.env.PORT || 5000;
